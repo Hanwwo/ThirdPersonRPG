@@ -8,6 +8,8 @@ void ARPGPlayerState::AddGold(int32 Amount)
 {
 	Gold += Amount;
 
+	OnGoldChanged.Broadcast(Gold);
+
 	UE_LOG(LogThirdPersonRPG, Log, TEXT("Gold Added -> %d (Total: %d)"), Amount, Gold);
 }
 
@@ -26,6 +28,8 @@ bool ARPGPlayerState::TrySpendGold(int32 Amount)
 	}
 
 	Gold -= Amount;
+
+	OnGoldChanged.Broadcast(Gold);
 
 	UE_LOG(LogThirdPersonRPG, Log, TEXT("%d Gold Spent(Remain : %d)"), Amount, Gold);
 	return true;
