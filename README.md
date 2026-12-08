@@ -2,6 +2,8 @@
 
 언리얼 엔진 5와 C++로 상호작용 시스템을 구현한 개인 프로젝트
 
+개발 환경 : Unreal Engine 5.7 / Visual Studio 2022 / C++ / Git + GitHub(LFS)
+
 <!-- GIF: 상점 UI 완성 후 추가 -->
 
 ## 프로젝트 목적
@@ -48,15 +50,6 @@
 - 해결: 문을 돌리는 코드가 정해 둔 방향 값을 쓰도록 변경
 - 배운 점: 값을 정하는 곳과 쓰는 곳이 다르면, 둘 다 확인해야 함
 
-## 실행 방법
-
-- 개발 환경: Unreal Engine 5.7 / Visual Studio 2022 / C++ / Git + GitHub(LFS)
-
-1. Git LFS 설치 후 저장소 클론 (맵·에셋 파일이 LFS로 관리됨)
-2. `ThirdPersonRPG.uproject` 우클릭 → Generate Visual Studio project files
-3. `.sln`을 열어 빌드 후 에디터 실행
-4. 조작: WASD 이동, 마우스 시점, E 상호작용
-
 ## 개발 문서
 
 [DevLog 전체 보기 (Notion)](https://cherry-paperback-29a.notion.site/ThirdPersonRPG-388bca612a3d805a9627faca84e2b57b)
@@ -64,3 +57,4 @@
 ## 사용 에셋 및 라이선스 출처
 
 - Stylized Village - Hivemind (Fab)
+- 위 에셋은 Fab 라이선스상 저장소에 포함하지 않음

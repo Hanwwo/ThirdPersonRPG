@@ -5,6 +5,8 @@
 #include "Components/StaticMeshComponent.h"
 #include "RPGPlayerState.h"
 #include "ThirdPersonRPG.h"
+#include "ShopWidget.h"
+#include "GameFramework/PlayerController.h"
 
 AShopActor::AShopActor()
 {
@@ -15,28 +17,62 @@ void AShopActor::Interact(AActor* Interactor)
 {
 	Super::Interact(Interactor);
 
-	// 상호작용한 대상에게서 RPGPlayerState 찾아서 가져가기
+	// 상호작용한 캐릭터의 PlayerController 가져오기. (창 생성, 마우스커서, 입력 모드들을 playercontroller가 담당하기때문)
 	APawn* InteractorPawn = Cast<APawn>(Interactor);
 	if (InteractorPawn == nullptr)
 	{
 		return;
 	}
 
-	ARPGPlayerState* PS = Cast<ARPGPlayerState>(InteractorPawn->GetPlayerState());
-	if (PS == nullptr)
+	APlayerController* PC = Cast<APlayerController>(InteractorPawn->GetController());
+	if (PC == nullptr || ShopWidgetClass == nullptr)
 	{
 		return;
 	}
 
-	
+	// 첫 생성만 창 생성
+	if (ShopWidget == nullptr)
+	{
+		ShopWidget = CreateWidget<UShopWidget>(PC, ShopWidgetClass);
+	}
+
+	if (ShopWidget == nullptr)
+	{
+		return;
+	}
+
+	ShopWidget->AddToViewport();
+
+	// 마우스커서 표시 + 입력은 상점 창으로만 감
+	FInputModeUIOnly InputMode;
+	InputMode.SetWidgetToFocus(ShopWidget->TakeWidget());
+	PC->SetInputMode(InputMode);
+	PC->SetShowMouseCursor(true);
+}
+
+bool AShopActor::TryPurchase(AActor* Buyer)
+{
+	// 상호작용한 대상에게서 RPGPlayerState 찾아서 가져가기
+	APawn* BuyerPawn = Cast<APawn>(Buyer);
+	if (BuyerPawn == nullptr)
+	{
+		return false; 
+	}
+
+	ARPGPlayerState* PS = Cast<ARPGPlayerState>(BuyerPawn->GetPlayerState());
+	if (PS == nullptr)
+	{
+		return false;
+	}
 
 	// 재화 소비 시도 : 실패 시 거래 취소
 	if (PS->TrySpendGold(Price) == false)
 	{
-		return;
+		return false;
 	}
 
 	UE_LOG(LogThirdPersonRPG, Log, TEXT("Purchase Success"));
+	return true;
 }
 
 FText AShopActor::GetInteractPrompt()
