@@ -25,7 +25,17 @@ public:
 	// 구매 시도 시, 골드 차감 (성공 시 true)
 	bool TryPurchase(AActor* Buyer);
 
+	// 상점 창 표시용 이름
+	FText GetItemName() const;	// 물건 이름 꺼내줌
+
+	// 상점 창 표시용 가격 
+	int32 GetPrice() const;  // 가격을 꺼내 주는 함수
+
 protected:
+	// 판매할 물건 이름
+	UPROPERTY(EditAnywhere, Category = "Shop")	// BP_Shop 디테일 창에서 값 적기 가능
+	FText ItemName;
+
 	UPROPERTY(EditAnywhere, Category = "Shop")
 	int32 Price = 300;
 

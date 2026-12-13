@@ -41,6 +41,9 @@ void AShopActor::Interact(AActor* Interactor)
 		return;
 	}
 
+	// 상점 정보(이름, 가격)를 창에 넘겨서 채우기
+	ShopWidget->InitShop(this);
+
 	ShopWidget->AddToViewport();
 
 	// 마우스커서 표시 + 입력은 상점 창으로만 감
@@ -78,4 +81,14 @@ bool AShopActor::TryPurchase(AActor* Buyer)
 FText AShopActor::GetInteractPrompt()
 {
 	return FText::FromString(TEXT("상점"));
+}
+
+FText AShopActor::GetItemName() const
+{
+	return ItemName;	// 물건 이름 리턴
+}
+
+int32 AShopActor::GetPrice() const
+{
+	return Price;	// 가격 리턴
 }
