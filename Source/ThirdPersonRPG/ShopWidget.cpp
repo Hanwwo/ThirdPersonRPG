@@ -13,9 +13,9 @@ void UShopWidget::NativeOnInitialized()
 	Super::NativeOnInitialized();
 
 	// X 버튼 클릭 시 CloseShop 실행되도록 등록
-	if (BuyButton != nullptr)
+	if (CloseButton != nullptr)
 	{
-		BuyButton->OnClicked.AddDynamic(this, &UShopWidget::OnBuyClicked);
+		CloseButton->OnClicked.AddDynamic(this, &UShopWidget::CloseShop);
 	}
 
 	// 구매 버튼 클릭 시 OnBuyClicked 실행되도록 등록
